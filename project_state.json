@@ -1,0 +1,103 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Mobile service centre website for 'Virtual Solutions Kammam' owned by Y Harish Reddy. Authorised service centre for Xiaomi, OnePlus, Realme, Motorola, Nothing, and Samsung. The website will allow customers to book mobile repair/service appointments and log in using their mobile number.",
+  "architectural_notes": [
+    "Business: Virtual Solutions Kammam – Authorised service centre for Xiaomi, OnePlus, Realme, Motorola, Nothing, Samsung",
+    "Owner: Y Harish Reddy",
+    "Authentication: Customer login using mobile number"
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Professional smartphone repair service centre hero banner with dark navy background, glowing circuit board patterns, and a technician silhouette holding a phone (hero-banner.dim_1200x400.png)\n- Clean square logo mark with the letters 'VS' in bold modern typography on a dark navy background with a teal accent ring (vs-logo.dim_256x256.png)",
+  "existing_features": [
+    {
+      "id": "feature-implement-a-customer-authentication-flow-using-mobile-number-on-the-login-page-the-customer-enters-their-10-digit-mobile-number-if-the-number-is-not-registered-prompt-them-to-enter-their-name-to-create-a-new-account-once-authenticated-store-the-session-in-react-state-so-the-customer-sees-their-personalised-dashboard-include-a-logout-option",
+      "title": "Implement a customer authentication flow using mobile number. On the login page, the customer enters their 10-digit mobile number. If the number is not registered, prompt them to enter their name to create a new account. Once authenticated, store the session in React state so the customer sees their personalised dashboard. Include a logout option.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-public-facing-landing-home-page-for-virtual-solutions-kammam-it-must-display-the-business-name-virtual-solutions-kammam-owner-name-y-harish-reddy-the-tagline-authorised-service-centre-and-a-logo-style-section-showing-all-six-supported-brands-xiaomi-oneplus-realme-motorola-nothing-and-samsung-include-a-prominent-call-to-action-button-directing-users-to-book-a-service-or-log-in",
+      "title": "Build a public-facing landing/home page for Virtual Solutions Kammam. It must display: the business name 'Virtual Solutions Kammam', owner name 'Y Harish Reddy', the tagline 'Authorised Service Centre', and a logo-style section showing all six supported brands: Xiaomi, OnePlus, Realme, Motorola, Nothing, and Samsung. Include a prominent call-to-action button directing users to book a service or log in.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-service-booking-form-for-logged-in-customers-the-form-must-include-fields-for-brand-selection-dropdown-with-xiaomi-oneplus-realme-motorola-nothing-samsung-device-model-text-input-issue-description-textarea-and-preferred-appointment-date-date-picker-on-submission-call-the-backend-to-create-a-booking-and-show-a-confirmation-message-with-the-booking-id",
+      "title": "Build a service booking form for logged-in customers. The form must include fields for: brand selection (dropdown with Xiaomi, OnePlus, Realme, Motorola, Nothing, Samsung), device model (text input), issue description (textarea), and preferred appointment date (date picker). On submission, call the backend to create a booking and show a confirmation message with the booking ID.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-customer-dashboard-page-visible-after-login-that-lists-all-past-and-current-service-bookings-for-the-logged-in-customer-s-mobile-number-each-booking-entry-must-display-booking-id-brand-device-model-issue-description-preferred-date-and-current-status-colour-coded-pending-yellow-confirmed-blue-in-progress-orange-completed-green-cancelled-red-include-a-book-new-service-button",
+      "title": "Build a customer dashboard page (visible after login) that lists all past and current service bookings for the logged-in customer's mobile number. Each booking entry must display: booking ID, brand, device model, issue description, preferred date, and current status (colour-coded: Pending = yellow, Confirmed = blue, In Progress = orange, Completed = green, Cancelled = red). Include a 'Book New Service' button.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-an-admin-dashboard-accessible-via-a-separate-admin-route-protected-by-a-hardcoded-admin-pin-entered-on-the-admin-login-screen-the-admin-view-must-list-all-service-bookings-across-all-customers-and-allow-the-admin-to-update-each-booking-s-status-via-a-dropdown-pending-confirmed-in-progress-completed-cancelled",
+      "title": "Build an admin dashboard accessible via a separate '/admin' route (protected by a hardcoded admin PIN entered on the admin login screen). The admin view must list all service bookings across all customers, and allow the admin to update each booking's status via a dropdown (Pending, Confirmed, In Progress, Completed, Cancelled).",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-cohesive-visual-theme-throughout-the-website-use-a-clean-professional-tech-service-aesthetic-with-a-dark-navy-and-white-primary-palette-bold-accent-colour-e-g-electric-teal-or-vibrant-red-modern-sans-serif-typography-card-based-layouts-with-subtle-shadows-and-smooth-hover-transitions-the-brand-logos-section-should-use-coloured-badge-cards-ensure-the-design-is-fully-responsive-for-mobile-screens-as-customers-are-likely-to-use-mobile-devices",
+      "title": "Apply a cohesive visual theme throughout the website. Use a clean, professional, tech-service aesthetic with a dark navy and white primary palette, bold accent colour (e.g. electric teal or vibrant red), modern sans-serif typography, card-based layouts with subtle shadows, and smooth hover transitions. The brand logos section should use coloured badge cards. Ensure the design is fully responsive for mobile screens, as customers are likely to use mobile devices.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Customer login via mobile number (OTP or direct)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Service booking system for customers to book mobile repair appointments",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Display supported brands: Xiaomi, OnePlus, Realme, Motorola, Nothing, Samsung",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Create a backend data model and actor logic for customers. Each customer record must include: a unique ID, full name, and mobile number (used as the primary login identifier). Implement functions to register a new customer by mobile number, look up a customer by mobile number, and retrieve customer profile details.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Create a backend data model and actor logic for service bookings. Each booking must include: a unique booking ID, customer ID, customer name, customer mobile number, selected brand (Xiaomi, OnePlus, Realme, Motorola, Nothing, Samsung), device model, issue description, preferred appointment date, and booking status (Pending, Confirmed, In Progress, Completed, Cancelled). Implement functions to create a booking, retrieve all bookings for a given customer mobile number, and allow the owner/admin to list all bookings and update a booking's status.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Virtual Solutions Kammam",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

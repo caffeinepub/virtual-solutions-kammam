@@ -1,0 +1,17 @@
+{
+  "frontend/src/index.css": "Global styles with OKLCH dark-navy + teal color system, Poppins/Inter fonts, gradient utilities, card shadows, and animation helpers for the Virtual Solutions Kammam brand.",
+  "frontend/tailwind.config.js": "Extended Tailwind config with Poppins display font, Inter body font, custom navy/teal color scales, card shadows, and fade-in animation keyframes.",
+  "frontend/src/context/AuthContext.tsx": "React context providing customer session state (customerId, name, mobile), admin flag, login/logout helpers, and integration with Internet Identity's clear() method.",
+  "frontend/src/hooks/useQueries.ts": "All React Query hooks for backend operations: customer lookup/registration, booking creation/retrieval, all-bookings admin query, status updates, and admin check.",
+  "frontend/src/App.tsx": "Main app component wrapping AuthProvider around TanStack Router with routes for home, login, booking form, customer dashboard, admin login, and admin dashboard.",
+  "frontend/src/components/Layout.tsx": "Responsive layout shell with sticky dark-navy header (logo, nav links, user avatar, login/logout), mobile hamburger menu, and branded footer with caffeine.ai attribution.",
+  "frontend/src/components/BrandBadges.tsx": "Grid of six brand badge cards (Xiaomi, OnePlus, Realme, Motorola, Nothing, Samsung) with distinct colored icons and hover animations.",
+  "frontend/src/components/BookingCard.tsx": "Customer-facing booking card displaying ID, brand, model, issue, date, and color-coded status badge for each service booking.",
+  "frontend/src/components/AdminBookingRow.tsx": "Admin table row component with inline status dropdown (Select) and loading spinner for updating booking status via backend mutation.",
+  "frontend/src/pages/HomePage.tsx": "Public landing page with hero banner, business name/owner/tagline, brand badges grid, feature highlights, and CTA buttons routing to login or booking.",
+  "frontend/src/pages/LoginPage.tsx": "Multi-step login page: Internet Identity connect → mobile number entry → new user registration, storing customer session in AuthContext on success.",
+  "frontend/src/pages/BookingFormPage.tsx": "Protected booking form with brand dropdown, model input, issue textarea, date picker, client-side validation, and success confirmation screen showing booking ID.",
+  "frontend/src/pages/CustomerDashboardPage.tsx": "Protected customer dashboard listing all bookings by mobile number with loading skeletons, empty state, and \"Book New Service\" CTA.",
+  "frontend/src/pages/AdminLoginPage.tsx": "Admin login page with Internet Identity connect step followed by 4-digit PIN verification, setting isAdmin in AuthContext on success.",
+  "frontend/src/pages/AdminDashboardPage.tsx": "Protected admin dashboard showing booking stats, scrollable table of all bookings with inline status dropdowns, refresh button, and exit admin option."
+}

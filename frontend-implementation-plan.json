@@ -1,0 +1,189 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Virtual Solutions Kammam – Service Booking Website Frontend",
+  "requirements": [
+    {
+      "id": "REQ-3",
+      "summary": "Implement customer authentication flow using mobile number with registration prompt for new users",
+      "acceptanceCriteria": [
+        "Customer can log in by entering their mobile number.",
+        "Unregistered numbers prompt a registration step (name entry).",
+        "After login, the customer's name is displayed in the UI.",
+        "Logout clears the session and returns the user to the login screen."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/MobileLogin.tsx",
+          "operation": "create",
+          "description": "Create mobile number login component. Include a 10-digit mobile number input field with validation. On submission, call getCustomerByMobile backend method. If customer exists, authenticate and store customer data in React state/context. If customer does not exist, show a registration form (name input) and call registerCustomer backend method. Use the authorization component to handle Internet Identity login underneath the mobile-based flow—treat the mobile number as the user's profile identifier. Verify the authorization component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/context/AuthContext.tsx",
+          "operation": "create",
+          "description": "Create authentication context to manage customer session state. Store customer mobile number, name, and customerId after successful login. Provide login, logout, and isAuthenticated helper functions. On logout, clear all session data and reset state. Integrate with the authorization component's useInternetIdentity hook to manage the underlying identity. Verify the authorization component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap the application with AuthContext provider. Add route guards to protect customer dashboard and booking form routes—redirect unauthenticated users to the login page. Include a logout button in the navigation bar for authenticated users."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Build public-facing landing/home page displaying business name, owner, tagline, supported brands, and call-to-action button",
+      "acceptanceCriteria": [
+        "Business name, owner name, and 'Authorised Service Centre' label are clearly visible.",
+        "All six brand names (Xiaomi, OnePlus, Realme, Motorola, Nothing, Samsung) are displayed.",
+        "A CTA button is present and navigates to the booking or login flow.",
+        "Page is responsive on mobile and desktop."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "create",
+          "description": "Create landing page component displaying 'Virtual Solutions Kammam' as the main heading, 'Y Harish Reddy (Owner)' as a subheading, and 'Authorised Service Centre' as a tagline. Include a hero banner section using the generated image frontend/public/assets/generated/hero-banner.dim_1200x400.png as a background. Display all six supported brands (Xiaomi, OnePlus, Realme, Motorola, Nothing, Samsung) as styled badge cards in a grid layout. Add a prominent CTA button labeled 'Book a Service' that navigates to the login page if the user is not authenticated, or to the booking form if authenticated. Ensure the page is fully responsive."
+        },
+        {
+          "path": "frontend/src/components/BrandBadges.tsx",
+          "operation": "create",
+          "description": "Create a reusable component to display the six supported brands (Xiaomi, OnePlus, Realme, Motorola, Nothing, Samsung) as coloured badge cards. Each card should have a distinct background colour, brand name, and subtle shadow. Use a responsive grid layout."
+        },
+        {
+          "path": "frontend/public/assets/generated/hero-banner.dim_1200x400.png",
+          "operation": "create",
+          "description": "Wire the generated hero banner image (frontend/public/assets/generated/hero-banner.dim_1200x400.png) into the HomePage component as a background or hero section image. Ensure the image is loaded as a static asset."
+        },
+        {
+          "path": "frontend/public/assets/generated/vs-logo.dim_256x256.png",
+          "operation": "create",
+          "description": "Wire the generated logo image (frontend/public/assets/generated/vs-logo.dim_256x256.png) into the HomePage component and navigation bar. Display it as the site logo in the header."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Register the HomePage component as the default route ('/') in the application router."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Build service booking form for logged-in customers with brand, model, issue, and date fields",
+      "acceptanceCriteria": [
+        "All six brands are available in the brand dropdown.",
+        "All form fields are validated before submission.",
+        "On successful booking, a confirmation with the booking ID is shown.",
+        "The form is only accessible to logged-in customers."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/BookingFormPage.tsx",
+          "operation": "create",
+          "description": "Create booking form page component with a dropdown for brand selection (options: Xiaomi, OnePlus, Realme, Motorola, Nothing, Samsung), text input for device model, textarea for issue description, and date picker for preferred appointment date. Validate all fields before submission. On submit, retrieve the customerId from AuthContext and call createBooking backend method. Display a success message with the returned booking ID. Show error messages if validation fails or if the backend call fails. Ensure this page is only accessible to authenticated users."
+        },
+        {
+          "path": "frontend/src/components/BookingForm.tsx",
+          "operation": "create",
+          "description": "Create reusable booking form component with all form fields (brand dropdown, device model input, issue description textarea, date picker). Include client-side validation for required fields and mobile-friendly date picker. Emit form data on submission for parent component to handle backend call."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Register the BookingFormPage component at route '/booking'. Add route guard to ensure only authenticated customers can access this page."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Build customer dashboard page showing all bookings for logged-in customer with colour-coded status",
+      "acceptanceCriteria": [
+        "Dashboard shows all bookings associated with the logged-in mobile number.",
+        "Each booking displays ID, brand, model, issue, date, and colour-coded status.",
+        "A 'Book New Service' button is visible and functional.",
+        "An empty state message is shown when no bookings exist."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/CustomerDashboardPage.tsx",
+          "operation": "create",
+          "description": "Create customer dashboard page component. Retrieve the logged-in customer's mobile number from AuthContext. Call getBookingsByCustomerMobile backend method to fetch all bookings. Display each booking in a card layout showing booking ID, brand, device model, issue description, preferred date, and status. Apply colour-coded status badges: Pending = yellow, Confirmed = blue, In Progress = orange, Completed = green, Cancelled = red. Include a 'Book New Service' button that navigates to the booking form. Show an empty state message if no bookings exist."
+        },
+        {
+          "path": "frontend/src/components/BookingCard.tsx",
+          "operation": "create",
+          "description": "Create reusable booking card component to display a single booking with all details (ID, brand, model, issue, date, status). Include colour-coded status badge component with predefined colours for each status."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Register the CustomerDashboardPage component at route '/dashboard'. Add route guard to ensure only authenticated customers can access this page."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Build admin dashboard with PIN-protected login and booking status management",
+      "acceptanceCriteria": [
+        "Admin login screen accepts a PIN to access the dashboard.",
+        "All bookings from all customers are listed in the admin view.",
+        "Admin can change a booking's status and the update is persisted in the backend.",
+        "Non-admin users cannot access the admin route without the PIN."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/AdminLoginPage.tsx",
+          "operation": "create",
+          "description": "Create admin login page with a PIN input field. On submission, verify the entered PIN against a hardcoded value (e.g., '1234') stored in the frontend. If correct, set admin session state in AuthContext or local state and navigate to the admin dashboard. Use the authorization component to verify admin role via isCallerAdmin backend method. Verify the authorization component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/AdminDashboardPage.tsx",
+          "operation": "create",
+          "description": "Create admin dashboard page component. Call getAllBookings backend method to retrieve all bookings across all customers. Display each booking in a table or card layout with all details (booking ID, customer name, mobile, brand, model, issue, date, status). Include a dropdown for each booking to update its status (options: Pending, Confirmed, In Progress, Completed, Cancelled). On status change, call updateBookingStatus backend method. Use the authorization component to guard this page and verify admin role. Verify the authorization component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/AdminBookingRow.tsx",
+          "operation": "create",
+          "description": "Create reusable component to display a single booking row in the admin dashboard with an inline status dropdown. On dropdown change, trigger the updateBookingStatus backend call."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Register the AdminLoginPage component at route '/admin/login' and AdminDashboardPage at route '/admin'. Add route guard to ensure only users who have passed the PIN check can access the admin dashboard."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Apply cohesive visual theme with dark navy and white palette, tech-service aesthetic, and responsive design",
+      "acceptanceCriteria": [
+        "Consistent colour palette and typography are applied across all pages.",
+        "Brand cards display each supported brand with a distinct styled badge.",
+        "All pages are responsive and usable on mobile screen sizes.",
+        "Interactive elements (buttons, links, cards) have visible hover/active states."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Define global CSS custom properties for the dark navy (#0A192F or similar), white (#FFFFFF), and accent colour (electric teal #00D9FF or vibrant red #FF3366). Apply modern sans-serif typography (e.g., Inter, Poppins). Set base styles for body, headings, and paragraphs. Include utility classes for card shadows, hover transitions, and responsive breakpoints."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind theme with custom colours for primary (dark navy), secondary (white), and accent (teal or red). Add custom spacing, border radius, and shadow utilities. Configure responsive breakpoints for mobile-first design."
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "create",
+          "description": "Create a layout component that wraps all pages with a consistent header (logo, navigation links, login/logout button) and footer. Apply the dark navy background and white text styling. Ensure the layout is responsive and the header collapses into a mobile menu on small screens."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap all routes with the Layout component to ensure consistent styling and navigation across all pages."
+        }
+      ]
+    }
+  ]
+}

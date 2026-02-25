@@ -1,0 +1,88 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-25T09:35:52.170Z",
+  "summary": "The diff implements most of the requested requirements. The backend covers customer and booking data models with required functions. The frontend covers login, registration, customer dashboard, booking form, admin login/dashboard, home page, and visual theme. However, the login flow requires an Internet Identity connection step before entering a mobile number, violating the constraint that login must use mobile number only with no Internet Identity. The admin login also requires Internet Identity before PIN entry. Additionally, the duplicate mobile number check in registerCustomer silently returns the existing ID rather than rejecting with a clear error.",
+  "missing_requirements": [
+    {
+      "id": "REQ-1",
+      "requirement": "Duplicate mobile numbers are rejected with a clear error.",
+      "reason": "In registerCustomer in backend/main.mo, when a duplicate mobile number is found, the function silently returns the existing customer ID instead of trapping or returning a clear error to the caller.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "requirement": "Login must use mobile number only with no Internet Identity (explicit constraint).",
+      "reason": "The LoginPage requires a mandatory Internet Identity connect step (useInternetIdentity hook, login() call) before the mobile number can be entered, violating the explicit constraint.",
+      "evidence": [
+        "frontend/src/pages/LoginPage.tsx",
+        "frontend/src/hooks/useInternetIdentity.ts"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "requirement": "Admin dashboard protected by a hardcoded admin PIN only, with no Internet Identity requirement.",
+      "reason": "AdminLoginPage requires an Internet Identity connect step before PIN entry, adding an Internet Identity dependency not requested in the spec.",
+      "evidence": [
+        "frontend/src/pages/AdminLoginPage.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Internet Identity integration for both customer login and admin login flows.",
+      "reason": "The build request explicitly states login must use mobile number only with no Internet Identity. The implementation adds a mandatory Internet Identity connection step in both LoginPage and AdminLoginPage.",
+      "evidence": [
+        "frontend/src/pages/LoginPage.tsx",
+        "frontend/src/pages/AdminLoginPage.tsx",
+        "frontend/src/hooks/useInternetIdentity.ts",
+        "frontend/src/main.tsx"
+      ]
+    },
+    {
+      "description": "UserProfile stored by Internet Identity Principal in addition to mobile-based customer records.",
+      "reason": "The backend includes getCallerUserProfile, getUserProfile, and saveCallerUserProfile functions keyed by Principal, which are not requested in any requirement and are tied to Internet Identity usage.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "description": "caffeineAdminToken URL parameter and _initializeAccessControlWithSecret mechanism for admin access control.",
+      "reason": "The spec only requests a hardcoded PIN for admin access. The implementation adds a URL-parameter-based admin token system and access control initialization not mentioned in the build request.",
+      "evidence": [
+        "frontend/src/hooks/useActor.ts",
+        "frontend/src/utils/urlParams.ts",
+        "backend/main.mo"
+      ]
+    }
+  ],
+  "confidence": 0.82,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/AdminBookingRow.tsx",
+    "frontend/src/components/BookingCard.tsx",
+    "frontend/src/components/BrandBadges.tsx",
+    "frontend/src/components/Layout.tsx",
+    "frontend/src/context/AuthContext.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/AdminDashboardPage.tsx",
+    "frontend/src/pages/AdminLoginPage.tsx",
+    "frontend/src/pages/BookingFormPage.tsx",
+    "frontend/src/pages/CustomerDashboardPage.tsx",
+    "frontend/src/pages/HomePage.tsx",
+    "frontend/src/pages/LoginPage.tsx",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

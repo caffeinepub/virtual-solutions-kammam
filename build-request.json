@@ -1,0 +1,178 @@
+{
+  "kind": "build_request",
+  "title": "Virtual Solutions Kammam – Service Booking Website",
+  "projectName": "Virtual Solutions Kammam",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a backend data model and actor logic for customers. Each customer record must include: a unique ID, full name, and mobile number (used as the primary login identifier). Implement functions to register a new customer by mobile number, look up a customer by mobile number, and retrieve customer profile details.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "login with customer mobile number"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A customer can be registered with a name and mobile number.",
+        "Looking up a customer by their mobile number returns their profile.",
+        "Duplicate mobile numbers are rejected with a clear error."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Create a backend data model and actor logic for service bookings. Each booking must include: a unique booking ID, customer ID, customer name, customer mobile number, selected brand (Xiaomi, OnePlus, Realme, Motorola, Nothing, Samsung), device model, issue description, preferred appointment date, and booking status (Pending, Confirmed, In Progress, Completed, Cancelled). Implement functions to create a booking, retrieve all bookings for a given customer mobile number, and allow the owner/admin to list all bookings and update a booking's status.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "service booking for customers"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A new booking can be created with all required fields.",
+        "All bookings for a given mobile number can be retrieved.",
+        "Booking status can be updated by the admin.",
+        "All bookings can be listed for admin view."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Implement a customer authentication flow using mobile number. On the login page, the customer enters their 10-digit mobile number. If the number is not registered, prompt them to enter their name to create a new account. Once authenticated, store the session in React state so the customer sees their personalised dashboard. Include a logout option.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "login with customer mobile number"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Customer can log in by entering their mobile number.",
+        "Unregistered numbers prompt a registration step (name entry).",
+        "After login, the customer's name is displayed in the UI.",
+        "Logout clears the session and returns the user to the login screen."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Build a public-facing landing/home page for Virtual Solutions Kammam. It must display: the business name 'Virtual Solutions Kammam', owner name 'Y Harish Reddy', the tagline 'Authorised Service Centre', and a logo-style section showing all six supported brands: Xiaomi, OnePlus, Realme, Motorola, Nothing, and Samsung. Include a prominent call-to-action button directing users to book a service or log in.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Virtual solutions kammam",
+          "Y Harish Reddy ( Owner )",
+          "Authorised service centre for Xiaomi , oneplus , realme motorola nothing and samsung mobile phones"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Business name, owner name, and 'Authorised Service Centre' label are clearly visible.",
+        "All six brand names (Xiaomi, OnePlus, Realme, Motorola, Nothing, Samsung) are displayed.",
+        "A CTA button is present and navigates to the booking or login flow.",
+        "Page is responsive on mobile and desktop."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Build a service booking form for logged-in customers. The form must include fields for: brand selection (dropdown with Xiaomi, OnePlus, Realme, Motorola, Nothing, Samsung), device model (text input), issue description (textarea), and preferred appointment date (date picker). On submission, call the backend to create a booking and show a confirmation message with the booking ID.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "service booking for customers"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All six brands are available in the brand dropdown.",
+        "All form fields are validated before submission.",
+        "On successful booking, a confirmation with the booking ID is shown.",
+        "The form is only accessible to logged-in customers."
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Build a customer dashboard page (visible after login) that lists all past and current service bookings for the logged-in customer's mobile number. Each booking entry must display: booking ID, brand, device model, issue description, preferred date, and current status (colour-coded: Pending = yellow, Confirmed = blue, In Progress = orange, Completed = green, Cancelled = red). Include a 'Book New Service' button.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "service booking for customers",
+          "login with customer mobile number"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Dashboard shows all bookings associated with the logged-in mobile number.",
+        "Each booking displays ID, brand, model, issue, date, and colour-coded status.",
+        "A 'Book New Service' button is visible and functional.",
+        "An empty state message is shown when no bookings exist."
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Build an admin dashboard accessible via a separate '/admin' route (protected by a hardcoded admin PIN entered on the admin login screen). The admin view must list all service bookings across all customers, and allow the admin to update each booking's status via a dropdown (Pending, Confirmed, In Progress, Completed, Cancelled).",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Authorised service centre"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Admin login screen accepts a PIN to access the dashboard.",
+        "All bookings from all customers are listed in the admin view.",
+        "Admin can change a booking's status and the update is persisted in the backend.",
+        "Non-admin users cannot access the admin route without the PIN."
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Apply a cohesive visual theme throughout the website. Use a clean, professional, tech-service aesthetic with a dark navy and white primary palette, bold accent colour (e.g. electric teal or vibrant red), modern sans-serif typography, card-based layouts with subtle shadows, and smooth hover transitions. The brand logos section should use coloured badge cards. Ensure the design is fully responsive for mobile screens, as customers are likely to use mobile devices.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Consistent colour palette and typography are applied across all pages.",
+        "Brand cards display each supported brand with a distinct styled badge.",
+        "All pages are responsive and usable on mobile screen sizes.",
+        "Interactive elements (buttons, links, cards) have visible hover/active states."
+      ]
+    }
+  ],
+  "constraints": [
+    "All six supported brands (Xiaomi, OnePlus, Realme, Motorola, Nothing, Samsung) must appear in every brand-selection dropdown.",
+    "Login must use mobile number only — no Internet Identity or email.",
+    "Do not use blue & purple as the primary palette."
+  ],
+  "nonGoals": [
+    "OTP/SMS verification for mobile login (no SMS service available on this platform).",
+    "Online payment integration.",
+    "Real-time chat or notifications.",
+    "Repair tracking with live technician updates.",
+    "Multi-branch or multi-owner management."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Professional smartphone repair service centre hero banner with dark navy background, glowing circuit board patterns, and a technician silhouette holding a phone (hero-banner.dim_1200x400.png)",
+      "Clean square logo mark with the letters 'VS' in bold modern typography on a dark navy background with a teal accent ring (vs-logo.dim_256x256.png)"
+    ],
+    "edits": []
+  }
+}
